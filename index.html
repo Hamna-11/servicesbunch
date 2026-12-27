@@ -15,7 +15,7 @@ body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17p
 h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:700;color:var(--navy);line-height:1.1;margin:0}
 a{color:inherit}
 #intro{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;transition:opacity .7s;cursor:pointer}
-#intro img{width:min(320px,70vw);animation:pop 1.6s ease both}
+#intro img{width:min(320px,70vw);animation:pop .9s ease both}
 #intro.hide{opacity:0;pointer-events:none}
 @keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -48,7 +48,7 @@ aside button{display:flex;align-items:center;gap:11px;width:100%;border:0;backgr
 aside button:hover .dot{transform:scale(1.1) rotate(-6deg)}
 aside button[aria-selected=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--green)}
 main{min-width:0}
-.homebg{background:linear-gradient(rgba(251,253,251,.8),rgba(251,253,251,.8)),url(images/bg2.jpg) center/cover fixed}.homebg .tint{background:rgba(241,247,243,.82)}main>*{animation:up .6s both}
+.homebg{background:linear-gradient(rgba(251,253,251,.8),rgba(251,253,251,.8)),url(images/bg3.png) center top/120% auto no-repeat}.homebg .tint{background:rgba(241,247,243,.82)}main>*{animation:up .6s both}
 .wrap{padding:0 clamp(18px,4vw,56px);max-width:1100px;margin-inline:auto}
 .hero{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--ov1) 40%,var(--ov2)),url(images/bg.jpg) center/cover}
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;padding-top:48px;padding-bottom:84px;max-width:none}
@@ -99,12 +99,20 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:23px;width:10px;heig
 dl{margin:0}dt{font-weight:700;color:var(--navy);margin-top:14px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 dd{margin:2px 0 0;color:var(--sub);font-size:18px}dd a{color:var(--green);font-weight:700}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-footer{background:var(--mist);border-top:3px solid var(--green);padding:32px clamp(18px,4vw,56px);font-size:15px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer b{font:700 26px "Cormorant SC",serif;display:block;color:var(--navy)}
-footer a{margin-right:16px;color:var(--navy);font-weight:600}
+footer{background:var(--mist);border-top:3px solid var(--green);padding:28px clamp(18px,4vw,56px);text-align:center;font-size:15px;color:var(--sub)}
+footer b{font:700 26px "Cormorant SC",serif;color:var(--navy);display:block;margin-bottom:6px}
+footer .fl,#fc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
+footer .fl a,#fc a{color:var(--navy);font-weight:600;text-decoration:none;margin:0 10px}
+#fc span{margin:0 10px}
+footer a:hover{color:var(--green);text-decoration:underline}
+#fc{margin:8px 0}
+.fbot{margin-top:10px;font-size:14px}
 @media (max-width:1000px){.hero .wrap{grid-template-columns:1fr}}
 @media (max-width:760px){.bar{padding:8px 12px}.top .btn,.brand small{display:none}.top a.l{padding:8px 10px}
-aside{top:112px;height:calc(100vh - 112px);padding:10px 7px}aside h3,.lbl{display:none}aside button{padding:3px}.bunch{zoom:.85}}
+.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}aside h3{display:none}#tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}aside button{width:auto;flex:none;margin:0;padding:4px 16px 4px 4px;white-space:nowrap}.bunch{zoom:.85}.two{grid-template-columns:1fr!important}.hero .wrap{padding-top:32px;padding-bottom:70px}.banner{padding:28px 20px}}
+.page.wrap,.sec.wrap{padding-left:clamp(18px,4vw,56px);padding-right:clamp(18px,4vw,56px)}
+@media (max-width:480px){.top a.l{padding:7px 8px;font-size:15px}.brand b{font-size:22px}.brand img{height:42px}}
+@media (max-width:380px){.bunch{zoom:.72}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -115,9 +123,9 @@ aside{top:112px;height:calc(100vh - 112px);padding:10px 7px}aside h3,.lbl{displa
 <nav class="top" id="top" aria-label="Main"><a class="l" href="#home" data-p="home">Home</a><a class="l" href="#about" data-p="about">About</a><a class="l" href="#services" data-p="services">Services</a><a class="l" href="#why" data-p="why">Why us</a><a class="l" href="#contact" data-p="contact">Contact</a><a class="btn" href="#contact">Get in touch</a></nav>
 </div></header>
 <div class="app"><aside aria-label="Services"><h3>Our services</h3><div id="tabs" role="tablist"></div></aside><div><main id="view" tabindex="-1"></main>
-<footer><div><b>Services Bunch</b>One bunch, many solutions.<br>Your trusted partner for growth, compliance and success.</div><div><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a><br><br><span id="fc"></span>© Services Bunch</div></footer></div></div>
+<footer><b>Services Bunch</b><div class="fl"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></div><div id="fc"></div><div class="fbot">© Services Bunch. All rights reserved.</div></footer></div></div>
 <script>
-/* EDIT HERE: contact details. They fill the Contact page and footer automatically. */
+/* EDIT HERE: contact details from the Facebook page. They fill the Contact page automatically. */
 var C={
   phone:"0331 7022262",
   whatsapp:"923317022262",
@@ -180,7 +188,7 @@ function show(id){
     '<section class="page wrap"><span class="eyebrow">Services</span><h1>What we <em>do.</em></h1><p class="lead">Eight services under one roof. Pick one from the circles on the left or below.</p></section><section class="wrap" style="padding-bottom:56px">'+svcs+'</section>'+cta;
   }else{
     var ph=C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'To be added',em=C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'To be added',wa=C.whatsapp?'<a href="https://wa.me/'+C.whatsapp.replace(/\D/g,'')+'">'+(C.waText||'Chat on WhatsApp')+'</a>':'To be added';
-    h='<section class="page wrap"><span class="eyebrow">Contact</span><h1>Let’s <em>talk.</em></h1><p class="lead">Reach out and we will respond with the right next step.</p></section><section class="wrap" style="padding-bottom:56px"><div class="two"><div class="card"><h3>Get in touch</h3><dl><dt>Phone</dt><dd>'+ph+'</dd><dt>WhatsApp</dt><dd>'+wa+'</dd><dt>Email</dt><dd>'+em+'</dd>'+(C.messenger?'<dt>Messenger</dt><dd><a href="'+C.messenger+'" target="_blank" rel="noopener">Message Services Bunch</a></dd>':'')+'</dl></div><div class="card"><h3>Visit us</h3><dl><dt>Location</dt><dd>'+(C.address?C.address+'<br>':'')+'<a href="'+MAP+'" target="_blank" rel="noopener">View on Google Maps</a><br><a href="'+DIR+'" target="_blank" rel="noopener">Get directions</a></dd><dt>Working hours</dt><dd>'+v('hours')+'</dd><dt>Facebook</dt><dd><a href="'+C.facebook+'" target="_blank" rel="noopener">Services Bunch on Facebook</a></dd></dl></div></div></section>';
+    h='<section class="page wrap"><span class="eyebrow">Contact</span><h1>Let’s <em>talk.</em></h1><p class="lead">Reach out and we will respond with the right next step.</p></section><section class="wrap" style="padding-bottom:56px"><div class="two"><div class="card"><h3>Get in touch</h3><dl><dt>Phone</dt><dd>'+ph+'</dd><dt>WhatsApp</dt><dd>'+wa+'</dd><dt>Email</dt><dd>'+em+'</dd>'+(C.messenger?'<dt>Messenger</dt><dd><a href="'+C.messenger+'" target="_blank" rel="noopener">Message Services Bunch</a></dd>':'')+'</dl></div><div class="card"><h3>Visit us</h3><dl><dt>Location</dt><dd>'+(C.address?C.address+'<br>':'')+'<a href="'+DIR+'" target="_blank" rel="noopener">Get directions</a></dd><dt>Working hours</dt><dd>'+v('hours')+'</dd><dt>Facebook</dt><dd><a href="'+C.facebook+'" target="_blank" rel="noopener">Services Bunch on Facebook</a></dd></dl></div></div></section>';
   }
   view.innerHTML=h;
   [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
@@ -195,10 +203,10 @@ function show(id){
 function route(){show((location.hash||'').slice(1))}
 tabs.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id});
 window.addEventListener('hashchange',route);route();
-document.getElementById('fc').innerHTML=(C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'')+(C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'')+(C.hours?'<br>'+C.hours+'<br><br>':'');
+document.getElementById('fc').innerHTML=(C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'')+(C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'')+(C.hours?'<span>'+C.hours+'</span>':'');
 var intro=document.getElementById('intro');
 function done(){intro.classList.add('hide');setTimeout(function(){intro.remove()},800)}
-intro.addEventListener('click',done);setTimeout(done,2600);
+intro.addEventListener('click',done);setTimeout(done,1000);
 </script>
 </body>
 </html>
