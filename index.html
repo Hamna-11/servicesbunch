@@ -115,10 +115,21 @@ aside{top:112px;height:calc(100vh - 112px);padding:10px 7px}aside h3,.lbl{displa
 <nav class="top" id="top" aria-label="Main"><a class="l" href="#home" data-p="home">Home</a><a class="l" href="#about" data-p="about">About</a><a class="l" href="#services" data-p="services">Services</a><a class="l" href="#why" data-p="why">Why us</a><a class="l" href="#contact" data-p="contact">Contact</a><a class="btn" href="#contact">Get in touch</a></nav>
 </div></header>
 <div class="app"><aside aria-label="Services"><h3>Our services</h3><div id="tabs" role="tablist"></div></aside><div><main id="view" tabindex="-1"></main>
-<footer><div><b>Services Bunch</b>One bunch, many solutions.<br>Your trusted partner for growth, compliance and success.</div><div><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a><br><br>© Services Bunch</div></footer></div></div>
+<footer><div><b>Services Bunch</b>One bunch, many solutions.<br>Your trusted partner for growth, compliance and success.</div><div><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a><br><br><span id="fc"></span>© Services Bunch</div></footer></div></div>
 <script>
-/* EDIT HERE: contact details from the Facebook page. They fill the Contact page automatically. */
-var C={phone:"",whatsapp:"",email:"",address:"",hours:"",about:"",facebook:"https://www.facebook.com/profile.php?id=61597089666974"};
+/* EDIT HERE: contact details. They fill the Contact page and footer automatically. */
+var C={
+  phone:"0331 7022262",
+  whatsapp:"923317022262",
+  waText:"+92 331 7022262",
+  email:"mianjeea1@gmail.com",
+  messenger:"https://m.me/61597089666974",
+  address:"",
+  lat:"33.601921",lng:"73.038078",
+  hours:"Monday to Sunday: 8:00 AM to 7:00 PM",
+  about:"",
+  facebook:"https://www.facebook.com/profile.php?id=61597089666974"};
+var MAP="https://www.google.com/maps?q="+C.lat+","+C.lng,DIR="https://www.google.com/maps/dir/?api=1&destination="+C.lat+","+C.lng;
 var I={
 tax:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M9 12h1M14 12h1M9 16h1M14 16h1"/>',
 registration:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/>',
@@ -168,8 +179,8 @@ function show(id){
     h=s?'<section class="page wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#services">Services</a> / '+s.t+'</div><h1 style="font-size:clamp(34px,4.6vw,56px)">'+s.t+'</h1><p class="lead">'+s.lead+'</p></section><section class="wrap" style="padding-bottom:56px"><div class="two" style="grid-template-columns:1.5fr 1fr;align-items:start"><div><h3 style="font-size:24px;margin-bottom:12px">What is included</h3>'+list(s.p)+'</div><div class="card"><h3>Need this service?</h3><p>Tell us about your business and we will advise on the right next step.</p><a class="btn" href="#contact">Contact us</a></div></div></section>':
     '<section class="page wrap"><span class="eyebrow">Services</span><h1>What we <em>do.</em></h1><p class="lead">Eight services under one roof. Pick one from the circles on the left or below.</p></section><section class="wrap" style="padding-bottom:56px">'+svcs+'</section>'+cta;
   }else{
-    var ph=C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'To be added',em=C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'To be added',wa=C.whatsapp?'<a href="https://wa.me/'+C.whatsapp.replace(/\D/g,'')+'">Chat on WhatsApp</a>':'To be added';
-    h='<section class="page wrap"><span class="eyebrow">Contact</span><h1>Let’s <em>talk.</em></h1><p class="lead">Reach out and we will respond with the right next step.</p></section><section class="wrap" style="padding-bottom:56px"><div class="two"><div class="card"><h3>Get in touch</h3><dl><dt>Phone</dt><dd>'+ph+'</dd><dt>WhatsApp</dt><dd>'+wa+'</dd><dt>Email</dt><dd>'+em+'</dd></dl></div><div class="card"><h3>Visit us</h3><dl><dt>Address</dt><dd>'+v('address')+'</dd><dt>Working hours</dt><dd>'+v('hours')+'</dd><dt>Facebook</dt><dd><a href="'+C.facebook+'" target="_blank" rel="noopener">Services Bunch on Facebook</a></dd></dl></div></div></section>';
+    var ph=C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'To be added',em=C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'To be added',wa=C.whatsapp?'<a href="https://wa.me/'+C.whatsapp.replace(/\D/g,'')+'">'+(C.waText||'Chat on WhatsApp')+'</a>':'To be added';
+    h='<section class="page wrap"><span class="eyebrow">Contact</span><h1>Let’s <em>talk.</em></h1><p class="lead">Reach out and we will respond with the right next step.</p></section><section class="wrap" style="padding-bottom:56px"><div class="two"><div class="card"><h3>Get in touch</h3><dl><dt>Phone</dt><dd>'+ph+'</dd><dt>WhatsApp</dt><dd>'+wa+'</dd><dt>Email</dt><dd>'+em+'</dd>'+(C.messenger?'<dt>Messenger</dt><dd><a href="'+C.messenger+'" target="_blank" rel="noopener">Message Services Bunch</a></dd>':'')+'</dl></div><div class="card"><h3>Visit us</h3><dl><dt>Location</dt><dd>'+(C.address?C.address+'<br>':'')+'<a href="'+MAP+'" target="_blank" rel="noopener">View on Google Maps</a><br><a href="'+DIR+'" target="_blank" rel="noopener">Get directions</a></dd><dt>Working hours</dt><dd>'+v('hours')+'</dd><dt>Facebook</dt><dd><a href="'+C.facebook+'" target="_blank" rel="noopener">Services Bunch on Facebook</a></dd></dl></div></div></section>';
   }
   view.innerHTML=h;
   [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
@@ -184,6 +195,7 @@ function show(id){
 function route(){show((location.hash||'').slice(1))}
 tabs.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id});
 window.addEventListener('hashchange',route);route();
+document.getElementById('fc').innerHTML=(C.phone?'<a href="tel:'+C.phone.replace(/\s/g,'')+'">'+C.phone+'</a>':'')+(C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a>':'')+(C.hours?'<br>'+C.hours+'<br><br>':'');
 var intro=document.getElementById('intro');
 function done(){intro.classList.add('hide');setTimeout(function(){intro.remove()},800)}
 intro.addEventListener('click',done);setTimeout(done,2600);
