@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:30;background:var(--hd);backdrop-filter:blu
 .top .btn{margin-left:8px;padding:9px 20px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .app{display:grid;grid-template-columns:auto 1fr;min-height:calc(100vh - 66px)}
-.app.nosb{grid-template-columns:1fr}.app.nosb aside{display:none}
+.app.nosb{grid-template-columns:minmax(0,1fr)}.app>div{min-width:0}.app.nosb aside{display:none}
 aside{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);padding:16px 12px;background:var(--mist);border-right:1px solid var(--line);overflow-y:auto}
 aside h3{font-size:18px;padding:0 6px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
 aside button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:5px;border-radius:40px;cursor:pointer;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-align:left;margin-bottom:3px}
@@ -47,7 +47,8 @@ aside button{display:flex;align-items:center;gap:11px;width:100%;border:0;backgr
 .dot svg,.bunch svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 aside button:hover .dot{transform:scale(1.1) rotate(-6deg)}
 aside button[aria-selected=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--green)}
-main{min-width:0}main>*{animation:up .6s both}
+main{min-width:0}
+.homebg{background:linear-gradient(rgba(251,253,251,.8),rgba(251,253,251,.8)),url(images/bg2.jpg) center/cover fixed}.homebg .tint{background:rgba(241,247,243,.82)}main>*{animation:up .6s both}
 .wrap{padding:0 clamp(18px,4vw,56px);max-width:1100px;margin-inline:auto}
 .hero{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--ov1) 40%,var(--ov2)),url(images/bg.jpg) center/cover}
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;padding-top:48px;padding-bottom:84px;max-width:none}
@@ -67,7 +68,7 @@ main{min-width:0}main>*{animation:up .6s both}
 .tick{overflow:hidden;background:var(--mist);border-block:1px solid var(--line);padding:14px 0;white-space:nowrap}
 .tick div{display:inline-block;animation:run 28s linear infinite;font:700 22px "Cormorant SC",serif;color:var(--navy);letter-spacing:.06em}
 .tick span{color:var(--green);margin:0 22px}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:-30px auto 0;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(29,58,110,.08);max-width:min(1100px,calc(100% - 2*clamp(18px,4vw,56px)))}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:32px auto 0;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(29,58,110,.08);max-width:min(1100px,calc(100% - 2*clamp(18px,4vw,56px)))}
 .strip div{padding:18px 20px;border-right:1px solid var(--line);font-weight:700;color:var(--navy)}
 .strip div:last-child{border:0}.strip small{display:block;font-weight:400;color:var(--sub);font-size:15px}
 .sec{padding:56px 0}
@@ -153,10 +154,10 @@ function show(id){
     h='<section class="hero"><div class="wrap"><div><span class="eyebrow">Growth · Compliance · Success</span><h1>One bunch,<br>many <em>solutions.</em></h1><p>Your trusted partner for tax, registration, legal and PRA services.</p><div class="acts"><a class="btn" href="#services">Explore services</a><a class="btn o" href="#contact">Contact us</a></div></div>'+
     '<div><div class="bunch"><svg class="leaf" width="130" height="64" viewBox="0 0 130 64" aria-hidden="true"><path d="M8 58C18 20 60 4 120 8 108 46 62 62 8 58z" fill="#3aa655"/><path d="M12 56C48 36 82 20 112 11" stroke="#fff" stroke-width="2" fill="none"/></svg>'+
     S.map(function(x,i){return '<a href="#'+x.id+'" class="'+(x.g?'g':'')+'" data-t="'+x.t+'" aria-label="'+x.t+'" style="left:'+POS[i][0]+'px;top:'+POS[i][1]+'px;animation-delay:-'+(i*.55)+'s">'+svg(x.ic)+'</a>'}).join('')+
-    '</div><div id="cap" aria-live="polite">Choose a circle to explore</div></div></div>'+wave+'</section>'+tick+
+    '</div><div id="cap" aria-live="polite">Choose a circle to explore</div></div></div>'+wave+'</section><div class="homebg">'+tick+
     '<div class="strip rv">'+W.map(function(x){return '<div>'+x[0]+'<small>'+x[1]+'</small></div>'}).join('')+'</div>'+
     '<section class="sec wrap rv"><h2>Everything under one roof</h2><p class="lead">Eight services, one trusted team.</p>'+svcs+'</section>'+
-    '<section class="sec tint"><div class="wrap rv"><h2>How it works</h2><div class="steps"><div><b>01</b><h3>Tell us what you need</h3><p>Share your situation and we will recommend the right service.</p></div><div><b>02</b><h3>We prepare and file</h3><p>Our team handles documents, registrations and returns.</p></div><div><b>03</b><h3>Stay supported</h3><p>Professional support every step of the way.</p></div></div></div></section>'+cta;
+    '<section class="sec tint"><div class="wrap rv"><h2>How it works</h2><div class="steps"><div><b>01</b><h3>Tell us what you need</h3><p>Share your situation and we will recommend the right service.</p></div><div><b>02</b><h3>We prepare and file</h3><p>Our team handles documents, registrations and returns.</p></div><div><b>03</b><h3>Stay supported</h3><p>Professional support every step of the way.</p></div></div></div></section>'+cta+'</div>';
   }else if(p==='about'){
     h='<section class="page wrap"><span class="eyebrow">About us</span><h1>Your trusted <em>partner.</em></h1><p class="lead">'+(C.about||'Services Bunch brings multiple business services together under one trusted partner, so you deal with one team instead of many.')+'</p></section>'+
     '<section class="wrap rv"><div class="two"><div class="card"><h3>Our promise</h3><p>We handle the details. You focus on success. Professional support every step of the way, and your success is our commitment.</p></div><div class="card"><h3>Who we serve</h3><p>Businesses that want growth with compliance: from new registrations to ongoing tax, PRA and POS requirements.</p></div></div></section>'+
